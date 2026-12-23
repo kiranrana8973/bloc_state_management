@@ -1,0 +1,56 @@
+import 'package:bloc_state_management/pages/bottom_pages/arithmetic_page.dart';
+import 'package:bloc_state_management/pages/bottom_pages/employee_details_page.dart';
+import 'package:bloc_state_management/pages/bottom_pages/simple_interest_page.dart';
+import 'package:bloc_state_management/pages/bottom_pages/student_details_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+class DashboardPage extends StatelessWidget {
+  const DashboardPage({super.key});
+
+  static final _currentIndex = ValueNotifier<int>(0);
+
+  static final _pages = <Widget>[
+    ArithmeticPage(),
+    StudentDetailsPage(),
+    SimpleInterestPage(),
+    EmployeeDetailsPage(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: _currentIndex,
+      builder: (context, currentIndex, _) {
+        return Scaffold(
+          body: IndexedStack(index: currentIndex, children: _pages),
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: currentIndex,
+            onDestinationSelected: (i) => _currentIndex.value = i,
+            destinations: const [
+              NavigationDestination(
+                icon: Icon(Icons.calculate_outlined),
+                selectedIcon: Icon(Icons.calculate),
+                label: 'Arithmetic',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.school_outlined),
+                selectedIcon: Icon(Icons.school),
+                label: 'Students',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.percent_outlined),
+                selectedIcon: Icon(Icons.percent),
+                label: 'Interest',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.badge_outlined),
+                selectedIcon: Icon(Icons.badge),
+                label: 'Employees',
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
