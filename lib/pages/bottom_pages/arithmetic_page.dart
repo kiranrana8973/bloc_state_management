@@ -14,8 +14,6 @@ class ArithmeticPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String? result = null;
-
     return Scaffold(
       appBar: AppBar(title: const Text('Arithmetic')),
       body: SingleChildScrollView(
@@ -98,12 +96,12 @@ class ArithmeticPage extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 24),
-              if (result != null)
-                Text(
-                  result,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
+
+              Text(
+                "Result : 0",
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
             ],
           ),
         ),
