@@ -4,12 +4,17 @@ import 'package:bloc_state_management/pages/bottom_pages/simple_interest_page.da
 import 'package:bloc_state_management/pages/bottom_pages/student_details_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-class DashboardPage extends StatelessWidget {
+class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
-  static final _currentIndex = ValueNotifier<int>(0);
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
 
-  static final _pages = <Widget>[
+class _DashboardPageState extends State<DashboardPage> {
+  int _currentIndex = 0;
+
+  final _pages = <Widget>[
     ArithmeticPage(),
     StudentDetailsPage(),
     SimpleInterestPage(),
@@ -18,39 +23,34 @@ class DashboardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<int>(
-      valueListenable: _currentIndex,
-      builder: (context, currentIndex, _) {
-        return Scaffold(
-          body: IndexedStack(index: currentIndex, children: _pages),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: currentIndex,
-            onDestinationSelected: (i) => _currentIndex.value = i,
-            destinations: const [
-              NavigationDestination(
-                icon: Icon(Icons.calculate_outlined),
-                selectedIcon: Icon(Icons.calculate),
-                label: 'Arithmetic',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.school_outlined),
-                selectedIcon: Icon(Icons.school),
-                label: 'Students',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.percent_outlined),
-                selectedIcon: Icon(Icons.percent),
-                label: 'Interest',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.badge_outlined),
-                selectedIcon: Icon(Icons.badge),
-                label: 'Employees',
-              ),
-            ],
+    return Scaffold(
+      body: IndexedStack(index: _currentIndex, children: _pages),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (i) => setState(() => _currentIndex = i),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.calculate_outlined),
+            selectedIcon: Icon(Icons.calculate),
+            label: 'Arithmetic',
           ),
-        );
-      },
+          NavigationDestination(
+            icon: Icon(Icons.school_outlined),
+            selectedIcon: Icon(Icons.school),
+            label: 'Students',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.percent_outlined),
+            selectedIcon: Icon(Icons.percent),
+            label: 'Interest',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.badge_outlined),
+            selectedIcon: Icon(Icons.badge),
+            label: 'Employees',
+          ),
+        ],
+      ),
     );
   }
 }
