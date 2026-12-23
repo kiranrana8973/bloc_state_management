@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:bloc_state_management/pages/dashboard_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});

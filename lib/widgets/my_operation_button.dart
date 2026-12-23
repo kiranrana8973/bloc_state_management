@@ -14,7 +14,10 @@ class MyOperationButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return FilledButton(
       onPressed: onPressed,
-      child: Text(symbol, style: const TextStyle(fontSize: 20)),
+      child: Text(
+        symbol,
+        style: const TextStyle(fontSize: 20),
+      ),
     );
   }
 }

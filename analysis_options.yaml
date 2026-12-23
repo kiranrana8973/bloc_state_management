@@ -10,6 +10,20 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  # Stricter type checks: no implicit casts from dynamic, no types silently
+  # inferred as dynamic, no generic types without their type arguments.
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # Likely bugs, so fail instead of only hinting.
+    missing_required_param: error
+    missing_return: error
+    use_build_context_synchronously: error
+    unawaited_futures: warning
+    cancel_subscriptions: warning
+    close_sinks: warning
   exclude:
     - build/**
     - android/**
@@ -28,8 +42,38 @@ linter:
   # `// ignore_for_file: name_of_lint` syntax on the line or in the file
   # producing the lint.
   rules:
-    # avoid_print: false  # Uncomment to disable the `avoid_print` rule
+    avoid_print: false # Uncomment to disable the `avoid_print` rule
     # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+
+    # Async and resource safety
+    unawaited_futures: true
+    cancel_subscriptions: true
+    close_sinks: true
+    avoid_void_async: true
+
+    # Immutability and const (fewer widget rebuilds, safer bloc states)
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_final_locals: true
+    prefer_final_in_for_each: true
+    avoid_equals_and_hash_code_on_mutable_classes: true
+
+    # Imports
+    always_use_package_imports: true
+    directives_ordering: true
+
+    # Consistency and readability
+    prefer_single_quotes: true
+    always_declare_return_types: true
+    sort_constructors_first: true
+    sort_child_properties_last: true
+    use_colored_box: true
+    use_decorated_box: true
+    avoid_redundant_argument_values: true
+    unnecessary_lambdas: true
+    unnecessary_parenthesis: true
 
 formatter:
   trailing_commas: preserve
